@@ -17,12 +17,11 @@ h1{font-size:26px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 8px}
 button{font:inherit;font-weight:650;border:0;border-radius:12px;padding:12px 16px;background:var(--acc);color:white;margin-top:8px;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 input,textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
-.code{font-size:36px;letter-spacing:8px;font-weight:800;text-align:center;color:var(--acc)}
+.code{font-size:36px;letter-spacing:8px;font-weight:800;text-align:center;color:#e53935}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
 .prompt{font-size:20px;font-weight:700;color:var(--pink)}.toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
 .toolbar button{width:42px;height:42px;margin:0;padding:0;border:2px solid transparent}.toolbar button.selected{border-color:var(--ink)}
 .paint{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:1;margin:8px auto;border-radius:14px;background:#fff;border:1px solid var(--line);touch-action:none}
-.arena{display:block;margin:10px auto;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .answer{padding:10px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
 .answer.win{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
@@ -62,12 +61,66 @@ const WORDS=[
   "deniz kabuğu","inci","kar tanesi","rozet","madalya","trafik lambası","posta kutusu","çöp kutusu",
   "asansör","bavul","çekiç","merdiven","şömine","çamaşır makinesi","rüzgar gülü","sal","kupa"
 ];
+WORDS.push(...`
+  abajur,akbaba,akordeon,akrep,akvaryum,anahtarlık,anket,anten,arı kovanı,arıza,
+  asfalt,askı,avize,ayçiçeği,ayraç,baca,badem,bal peteği,balta,bambu,
+  bant,bardak,barut,baskül,baykuş,bebek arabası,bel kemeri,bere,bıçak,bileklik,
+  bilezik,bilye,bina,binoküler,bitki,boğa,bomba,boncuk,boynuz,bozuk para,
+  böcek,böğürtlen,börek,brokoli,buhar,buket,bumerang,buz küpü,buz pateni,buzdolabı magneti,
+  büfe,bülbül,civciv,çakıl,çalı,çamaşır ipi,çapa,çardak,çark,çatal,
+  çay bardağı,çay kaşığı,çekmece,çelik,çene,çerçeve,çeyiz,çınar,çıngırak,çıra,
+  çivi,çizme,çoban,çömlek,çömlekçi,çubuk,çukur,dalgıç,dantel,davetiye,
+  davlumbaz,demir,demir yolu,demlik,denizatı,denizci,denizkızı,deniz yıldızı,deri,dikiş makinesi,
+  dinozor,dirsek,dişçi,dolunay,dondurucu,döner,dürüm,ebru,egzoz,eklem,
+  el arabası,el aynası,elektrik direği,emzik,endişe,enerji,etek,eylem,fabrika,fasulye,
+  feribot,fermuar,fiş,filtre,filiz,flamingo,flüt,fon,fren,futbol topu,
+  fırıldak,fıskiye,galaksi,galoş,gazete,gaz lambası,gece lambası,gelincik,genetik,gergedan,
+  gitar teli,gofret,golf,gondol,göbek,göç,göçmen,gölge oyunu,gömlek düğmesi,bayrak direği,
+  göz bandı,göz damlası,göz kapağı,gözleme,gözyaşı,gübre,gümüş,güneş paneli,güneş saati,güve,
+  hacim,hakem,halk oyunu,hamak,hamster,harita,havuç suyu,havuz,hayvanat bahçesi,hazne,
+  hece,hedef tahtası,helikopter pisti,hemşire,heybe,hindi,hindistan cevizi,hipopotam,huni,hurma,
+  hücre,ıhlamur,ıspanak,ızgara,iğde,iğne,ikiz,ilaç,ilmek,imza,
+  incir,indirim,inşaat,iplik,istasyon,istiridye,işaret fişeği,işitme cihazı,işlemci,izci,
+  kabak,kadayıf,kakao,kaldırım,kalkan,kamış,kamp ateşi,kanepe,kanat,kanguru,
+  kapalı kutu,kapı kolu,kapı zili,kaplan,kapsül,kara delik,kara tahta,karabiber,karabatak,karavan,
+  karga yuvası,karnabahar,karpuz dilimi,kartal,kartopu,kasnak,kastanyet,kasırga,kavak,kavanoz,
+  kavşak,kayış,kaz,kaz ayağı,kazma,kebap,kek kalıbı,kemer tokası,kemik,kenar süsü,
+  kepçe,kepenk,kerpeten,kese,keser,kestane şekeri,ketçap,kevgir,kılçık,kırkayak,
+  kış uykusu,kızak,kızılcık,kilit,kimono,kireç,kiremit,kiriş,kirpi balığı,kirpi otu,
+  koku,kokteyl,kroki,kukla,kumdan kale,kum fırtınası,kum torbası,kumru,kürek,kürek kemiği,
+  kürekçi,kürk,küvet,kütük,lale,langırt,lens,leğen,limon ağacı,lira,
+  litre,mağara,makarna tabağı,makine yağı,mangal,mangal şişi,manken,mantar pano,mantar tıpa,marangoz,
+  martı,matara,maydanoz,mazot,megafon,mekik,mercan kayalığı,merhem,mermi,meşale,
+  meyve suyu,mıknatıs,mikroskop,mini golf,minibüs,mirket,model uçak,molekül,mont,motor yağı,
+  musluk,musluk başı,mutfak robotu,muz kabuğu,muzlu süt,mürekkep,nakliye,nane,nektar,neon,
+  nesil ağacı,ninni,nüfus,nükleer santral,obje,obruk,ocak,odun,olta iğnesi,olta makarası,
+  olta kamışı,olta yemi,orkestra,oyun hamuru,oyun konsolu,oyun parkı,oyun tahtası,oyun zarı,öğütücü,ölçek,
+  örgü şişi,örgü ipi,örs,özgürlük,paletli,pamuk,krep,pankart,palet,pamuk şeker,
+  panda,panel,parmak izi,pas,paslı çivi,patlamış mısır,peçete,pergel,peron,pil,
+  pilav,pipo,pire,plaj,plaka,plak,polis rozeti,porsuk,posta kutusu,prizma,
+  proje,pul,radar,raf,raptiye,rehber,ren geyiği,renk paleti,resif,restoran,
+  reyhan,ritim,rozet,rüya,saç tokası,sandal,sandalet,sandık,sanat fırçası,sarımsak,
+  sarma,saten,satranç tahtası,satranç taşı,sepet,seramik,serçe,sergi,serinlik,servis zili,
+  sevgi,sıcak hava balonu,sırt çantası,sırt yüzgeci,silindir,silgi,simitçi,sinema bileti,sinek,sinek ağı,
+  sinek kuşu,sis lambası,su arıtıcısı,su birikintisi,su değirmeni,su samuru,su tabancası,su terazisi,su yolu,soğan,
+  sofra,solucan,sonbahar yaprağı,sopa,su kabağı,spor ayakkabı,stetoskop,stüdyo,şafak,şahin,
+  şakül,şapka askısı,şarj aleti,şeffaf dosya,şeker kamışı,şelale,şerit metre,şişme bot,şişme yatak,şofben,
+  şövale,şömine maşası,tabure,tahta kaşık,tahta kurusu,takoz,tambur,tank,tapir,tas,
+  tatlı kaşığı,tava,tavus kuşu,tebeşir,tekerlekli sandalye,telefon kulübesi,terazi,termos,terzi makası,tespih,
+  testere,tilki kuyruğu,timsah,tramvay,turna kuşu,turşu,tutkal,tuğla,tüy,uydu anteni,
+  uzay istasyonu,üzengi,üzüm bağı,vantilatör,vapur düdüğü,vazo,veranda,veteriner,vezne,vites,
+  volan,voleybol topu,yağdanlık,yağmur çizmesi,yağmur oluğu,yakut,yamaç paraşütü,yangın merdiveni,yangın söndürücü,yangın tüpü,
+  yapboz,yaprak,yarasa,yarış bayrağı,yastık kılıfı,yay,yayık,yel değirmeni,yelken direği,yelkenli,
+  yemlik,yengeç,yelpaze,yemek çubuğu,yılan derisi,yol çizgisi,yolcu gemisi,yorgan iğnesi,yosun,yumurta kabuğu,
+  yunus balığı,yüzme simidi,yüzücü gözlüğü,zambak,zil,zımba,zımpara,zincir,zurna,
+`.split(",").map(word=>word.trim()).filter(Boolean));
 WORDS.push(...("akşam,akıl,alışveriş,altın,anahtar,anne,apartman,armut, asker,atlet,avlu,bahçe,bakkal,badem,bardak,başarı,başkan,batı,bavul,bere,beyaz,biber,bilet,bilgi,bina,birlik,bisiklet,bölge,bulmaca,buluşma,burun,büyü,büyükanne,büyükbaba,cadde,can,canlı,cevap,ceviz,ceza,çanta,çay,çekirdek,çember,çeyrek,çiftçi,çizgi,çocuk,çorba,daire,dakika,dalga,damla,dans,defter,değer,delik,deney,deniz,dergi,ders,desen,destek,dev,devlet,diken,dil,din,dinlenme,dip,direk,diz,dolap,domates,dost,düğme,dünya,dürbün,duvar,durak,duman,düğün,ekmek,ekran,el,elma,emek,engel,erik,erkek,esnaf,eşya,etkinlik,ev,evcil,evren,fakir,fare,fark,fayda,fener,festival,fikir,film,fırça,fırın,fırtına,fındık,fincan,forma,fotoğraf,gece,geçit,gelin,genç,gerçek,gemi,gezegen,gezgin,göl,gölge,gömlek,görev,göz,gözlük,güç,gül,gülümseme,gün,günlük,güven,güvercin,haber,hafıza,hafta,hak,halk,halı,hamur,hareket,hastane,hava,havlu,hazine,hediye,hedef,hekim,helva,heyecan,hikaye,hizmet,horoz,ırmak,ışık,ıslak,iz,izin,iş,işçi,işaret,işlem,kaçış,kahraman,kahvaltı,kale,kalem,kalın,kalp,kamyon,kanaat,kanat,kanguru,kapak,kapı,kaplan,kaptan,kar,karanlık,karar,kardeş,karga,karınca,karnaval,kart,kasa,kasaba,kaşık,kat,katman,kavun,kayak,kayık,kayısı,kaynak,kazak,kedi,kek,kelebek,kemer,kemik,kenar,kepek,kereviz,kestane,keten,keçi,kıyafet,kıymet,kişi,kitaplık,klinik,koku,kokteyl,kol,kola,koltuk,konak,konser,konu,korku,koy,köfte,köprü,köşe,kral,kulak,kum,kumanda,kumaş,kumru,kutu,kuzen,kuzu,kümes,küpe,küre,kütüphane,lamba,leylek,liman,limon,limonata,liste,lokanta,lokum,lunapark,mahalle,makas,makine,mandalina,manzara,masal,masa,matematik,maymun,mazi,meclis,melek,menekşe,merak,merdiven,merkez,mesafe,mevsim,meydan,meyve,mısır,mide,mikrop,milyon,misafir,model,motor,mumya,mücevher,müze,nakış,nane,nar,nefes,nehir,nem,nesil,nesne,netice,nişan,nokta,nöbet,orman,otel,oy,oylama,oyuncak,ödev,öğle,öğrenci,ölçü,ömür,önlük,öykü,özellik,özlem,paket,palet,pamuk,panda,panel,para,parça,park,parmak,pas,pasta,patates,patika,pazar,peçete,perde,pergel,peron,personel,peynir,pil,pilav,pilot,pipo,pire,plan,plaj,plaka,plak,polis,porsuk,posta,prens,prenses,program,proje,pul,pusula,radar,radyo,raf,rahatlık,ramazan,rapor,rehber,renk,resim,restoran,reyhan,ritim,rozet,rüya,saç,sabah,sabır,sahil,sahne,saksı,salya,sandal,sandalye,sanat,sanatçı,santral,sarımsak,sayfa,sebze,sel,semaver,sergi,serinlik,servis,sevinç,sıcak,sırt,sıvı,silah,simit,sinema,sis,sistem,soğan,sokak,sonbahar,sonuç,soru,soğuk,sofra,sohbet,söz,sözlük,spor,stadyum,star,şafak,şahin,şaka,şal,şapka,şarkı,şeker,şenlik,şerbet,şerit,şey,şifa,şişe,şoför,şölen,şube,tabak,tabiat,tablo,tahta,takım,takı,taksi,tampon,tanık,tanım,tarih,tartı,tas,tat,tatlı,tava,tavşan,tavuk,tayfa,tebeşir,teker,tekerlek,teknik,telefon,temel,temizlik,tepsi,ter,terlik,termometre,tersane,terzi,tezgah,tilki,timsah,toka,top,toprak,torba,tren,tur,turist,tuz,tünel,tüy,ufuk,usta,uydu,uyku,uyum,uzaklık,üzüm,vagon,vakit,vali,vapur,vergi,veri,vezne,video,villa,vitamin,vitrin,vücut,yakıt,yakın,yakıt,yalan,yamaç,yapı,yaprak,yardım,yarış,yatak,yaz,yazı,yazlık,yelken,yemek,yemiş,yenge,yeni,yer,yetenek,yıldırım,yol,yolcu,yorgan,yosun,yuvarlak,yuva,yük,yün,yüz,yüzük,zaman,zarf,zeka,zevk,zeytin,zil,zincir,ziraat,zurna").split(",").map(word=>word.trim()).filter(Boolean));
 const COLORS=["#202124","#e53935","#ff7043","#f9a825","#fdd835","#7cb342","#00a878","#00acc1","#1e88e5","#3949ab","#8e24aa","#d81b60","#795548","#78909c","#ffffff"];
+const DRAW_WORDS=[...new Set(WORDS)];
 let db,uid,code,room=null,players={},subs={},myName="",draft="",unsubs=[],statsUnsub=null;
-let DOCS={},listeners=[],drawState=null,sumoState=null,strokes=[],drawColor=COLORS[0],drawLastSave=0,myStats={};
-let sim=null,simLoop=null,simRound=-1,myIn={dx:0,dy:0,ds:0},dashN=0,lastDash=0,displayPositions={},raf=null,lastInput=0,lastState=0;
-let topicDraft="",topicStrokes=[],topicColor=COLORS[0],activeTopic=null;
+let DOCS={},listeners=[],drawState=null,strokes=[],drawColor=COLORS[0],drawLastSave=0,myStats={};
+let topicDraft="",topicStrokes=[],topicColor=COLORS[0],activeTopic=null,topicViewRound=0;
+let drawTool="pencil",drawWordHidden=false,topicSaved=new Set(),topicSubmitted=false;
 let bombInput="",bombTurnKey="",lastBombRenderKey="",bombClock=null,statsEvents=new Set(),processedBombPending=null;
 const $=document.getElementById("app");
 function h(tag,props,...children){
@@ -89,7 +142,11 @@ function lanDb(){
     es.onerror=()=>{if(first){first=false;resolve(null)}};
   });
 }
-const post=(p,d,merge=false)=>fetch("/set",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p,d,merge})});
+const post=async(p,d,merge=false)=>{
+  const response=await fetch("/set",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p,d,merge})});
+  if(!response.ok)throw new Error("Sunucu isteği başarısız: "+response.status);
+  return response;
+};
 const snap=p=>({id:p.split("/").pop(),exists:Object.hasOwn(DOCS,p),data:()=>DOCS[p]});
 const sub=fn=>{listeners.push(fn);fn();return()=>{const i=listeners.indexOf(fn);if(i>=0)listeners.splice(i,1)}};
 const api={
@@ -105,7 +162,7 @@ function isHost(){return room&&(players[room.host]&&!players[room.host].left&&se
 function nameOf(i){return players[i]&&players[i].name||"Oyuncu"}
 function updateRoom(data){return db.doc(pathDoc("")).update(data)}
 function currentSubs(){return allIds().filter(i=>current(i))}
-function emptyStats(){return{games:0,wins:0,sumoPlayed:0,sumoWins:0,drawPlayed:0,drawWins:0,correctGuesses:0,topicPlayed:0,topicWins:0,topicDrawings:0,bombPlayed:0,bombWins:0,bombExplosions:0}}
+function emptyStats(){return{drawPlayed:0,drawWins:0,correctGuesses:0,topicPlayed:0,topicDrawings:0,bombPlayed:0,bombWins:0,bombExplosions:0}}
 function normalizeWord(text){return(text||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z]/g,"")}
 const BOMB_WORDS=[...new Set(WORDS.map(normalizeWord).filter(word=>/^[a-z]{3,15}$/.test(word)))];
 const BOMB_WORD_SET=new Set(BOMB_WORDS);
@@ -127,8 +184,17 @@ function roomHeader(){
     setTimeout(()=>copy.textContent="Kodu kopyala",1600);
   }}},"Kodu kopyala");
   const bar=h("div",{id:"room-header",class:"roombar"},h("div",{class:"roombar-top"},
-    h("b",{},"Oda "+code),h("span",{class:"mut"},"· "+all.length+" oyuncu"),copy),members);
-  if(room.phase!=="lobby"&&isHost())bar.append(h("button",{class:"sec",style:"width:100%",on:{click:backToMenu}},"Oyun menüsüne dön"));
+    h("b",{style:"color:#e53935"},"Oda "+code),h("span",{class:"mut"},"· "+all.length+" oyuncu"),copy),members);
+  if(isHost()&&all.length>1){
+    const select=h("select",{style:"width:100%;padding:9px;border-radius:10px;margin-top:8px"});
+    select.append(h("option",{value:""},"Parti kurucusunu devret…"));
+    all.filter(id=>id!==uid).forEach(id=>select.append(h("option",{value:id},nameOf(id))));
+    const transfer=h("button",{class:"sec",style:"width:100%",on:{click:()=>{
+      if(select.value&&all.includes(select.value))updateRoom({host:select.value});
+    }}},"Kuruculuğu devret");
+    bar.append(select,transfer);
+  }
+  if(room.phase!=="lobby"&&isHost())bar.append(h("button",{class:"sec",style:"width:100%",on:{click:backToMenu}},"Herkesi oyun menüsüne gönder"));
   return bar;
 }
 function backToMenu(){
@@ -138,26 +204,55 @@ function backToMenu(){
 }
 function renderStats(){
   const s={...emptyStats(),...(myStats||{})};
-  return h("div",{class:"card"},h("h2",{},"Senin istatistiklerin"),
-    h("div",{class:"stats-grid"},
-      h("div",{class:"stat"},h("b",{},s.games),"Oyun"),
-      h("div",{class:"stat"},h("b",{},s.wins),"Galibiyet"),
-      h("div",{class:"stat"},h("b",{},s.correctGuesses),"Doğru tahmin"),
-      h("div",{class:"stat"},h("b",{},s.sumoWins),"Sumo galibiyeti"),
-      h("div",{class:"stat"},h("b",{},s.drawWins),"Resim galibiyeti"),
-      h("div",{class:"stat"},h("b",{},s.bombWins),"Word Bomb galibiyeti"),
-      h("div",{class:"stat"},h("b",{},s.topicDrawings),"Çizilen konu"),
-      h("div",{class:"stat"},h("b",{},s.bombExplosions),"Bomba patlaması")));
+  const entries=room?.game==="draw"?[
+    ["drawPlayed","Tamamlanan oyun"],["drawWins","Galibiyet"],["correctGuesses","Doğru tahmin"]
+  ]:room?.game==="topic"?[
+    ["topicPlayed","Tamamlanan turlar"],["topicDrawings","Çizilen konular"]
+  ]:room?.game==="bomb"?[
+    ["bombPlayed","Tamamlanan oyun"],["bombWins","Galibiyet"],["bombExplosions","Bomba patlaması"]
+  ]:[];
+  if(!entries.length)return document.createDocumentFragment();
+  const title=room.game==="draw"?"Resim ve tahmin":room.game==="topic"?"Herkes çiziyor":"Word Bomb";
+  return h("div",{class:"card"},h("h2",{},"İstatistikler · "+title),
+    h("div",{class:"stats-grid"},entries.map(([key,label])=>h("div",{class:"stat"},h("b",{},s[key]||0),label))));
 }
 function paint(list,canvas,bg="#fff"){
   const cv=canvas||document.getElementById("paint");if(!cv)return;
   const g=cv.getContext("2d"),k=cv.width/1000;g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);g.lineCap="round";g.lineJoin="round";
   for(const [color,pts] of list||[]){
     if(!pts.length)continue;
+    if(pts[0]==="fill"){floodFill(g,Math.round(pts[1]*k),Math.round(pts[2]*k),color);continue}
     g.strokeStyle=color;g.fillStyle=color;g.lineWidth=Math.max(3,cv.width/90);g.beginPath();g.moveTo(pts[0]*k,pts[1]*k);
     if(pts.length<4){g.arc(pts[0]*k,pts[1]*k,g.lineWidth/2,0,Math.PI*2);g.fill()}
     else{for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i]*k,pts[i+1]*k);g.stroke()}
   }
+}
+function floodFill(ctx,x,y,color){
+  const {width,height}=ctx.canvas;
+  if(x<0||y<0||x>=width||y>=height)return;
+  const image=ctx.getImageData(0,0,width,height),pixels=image.data,start=(y*width+x)*4;
+  const target=[pixels[start],pixels[start+1],pixels[start+2],pixels[start+3]];
+  const match=color.match(/^#([0-9a-f]{6})$/i);if(!match)return;
+  const replacement=[parseInt(match[1].slice(0,2),16),parseInt(match[1].slice(2,4),16),parseInt(match[1].slice(4,6),16),255];
+  if(target.every((value,index)=>value===replacement[index]))return;
+  const visited=new Uint8Array(width*height),stack=new Int32Array(width*height);let top=0;
+  const matches=point=>{
+    const offset=point*4;
+    return Math.abs(pixels[offset]-target[0])<=24&&Math.abs(pixels[offset+1]-target[1])<=24&&
+      Math.abs(pixels[offset+2]-target[2])<=24&&Math.abs(pixels[offset+3]-target[3])<=24;
+  };
+  if(!matches(y*width+x))return;
+  stack[top++]=y*width+x;visited[y*width+x]=1;
+  const enqueue=point=>{if(!visited[point]&&matches(point)){visited[point]=1;stack[top++]=point}};
+  while(top){
+    const point=stack[--top];
+    const offset=point*4;
+    pixels[offset]=replacement[0];pixels[offset+1]=replacement[1];pixels[offset+2]=replacement[2];pixels[offset+3]=255;
+    const px=point%width,py=Math.floor(point/width);
+    if(px>0)enqueue(point-1);if(px<width-1)enqueue(point+1);
+    if(py>0)enqueue(point-width);if(py<height-1)enqueue(point+width);
+  }
+  ctx.putImageData(image,0,0);
 }
 function canvasPoint(canvas,e){const r=canvas.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.height*1000)]}
 function addPalette(row,getColor,setColor){
@@ -175,95 +270,6 @@ function makeToolbar(getColor,setColor,undo,clear){
   row.append(h("button",{class:"sec",style:"width:auto;padding:0 12px",on:{click:clear}},"Temizle"));
   return row;
 }
-function stopSim(){clearInterval(simLoop);simLoop=null}
-function sendInput(force=false){
-  const now=Date.now();if(!force&&now-lastInput<45)return;lastInput=now;
-  if(room&&room.game==="sumo"&&!isHost())db.doc(pathDoc("subs/"+uid)).set({game:"sumo",r:room.r,dx:+myIn.dx.toFixed(2),dy:+myIn.dy.toFixed(2),ds:myIn.ds});
-}
-function reconcileSim(){
-  if(!sim)return;
-  const ids=allIds();
-  for(const id of Object.keys(sim))if(!ids.includes(id))delete sim[id];
-  ids.forEach((id,index)=>{
-    if(sim[id])return;
-    const angle=index/Math.max(ids.length,1)*Math.PI*2;
-    sim[id]={x:Math.cos(angle)*115,y:Math.sin(angle)*115,vx:0,vy:0,alive:1,dx:0,dy:0,cooldown:0,ds:0};
-  });
-}
-function arenaRadius(){
-  const start=room&&room.startedAt||Date.now(),shrink=Math.max(0,Date.now()-start-8000);
-  const duration=Math.max(30000,(room&&room.settings&&room.settings.sumoShrinkSeconds||75)*1000);
-  return Math.max(70,190-120*Math.min(1,shrink/duration));
-}
-function pushSumoState(){
-  const state={};for(const id in sim)state[id]=[Math.round(sim[id].x),Math.round(sim[id].y),sim[id].alive];
-  const now=Date.now();if(now-lastState<65)return;lastState=now;
-  db.doc(pathDoc("sumo")).set({r:room.r,s:state});
-}
-function startSim(){
-  if(!room||simLoop)return;
-  simRound=room.r;sim={};reconcileSim();myIn={dx:0,dy:0,ds:dashN};
-  simLoop=setInterval(()=>{
-    reconcileSim();const ids=Object.keys(sim);
-    for(const id of ids){
-      const p=sim[id];if(!p.alive)continue;
-      const input=id===uid?myIn:(current(id)||{}),ix=input.dx||0,iy=input.dy||0,m=Math.hypot(ix,iy);
-      if(m>.1){p.dx=ix/m;p.dy=iy/m}
-      p.vx+=(ix*4.6-p.vx)*.28;p.vy+=(iy*4.6-p.vy)*.28;p.cooldown=Math.max(0,p.cooldown-1);
-      if(input.ds!==undefined&&input.ds!==p.ds){
-        p.ds=input.ds;if(p.cooldown===0&&(p.dx||p.dy)){p.vx=p.dx*11;p.vy=p.dy*11;p.cooldown=40}
-      }
-    }
-    for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
-      const p=sim[ids[a]],q=sim[ids[b]];if(!p.alive||!q.alive)continue;
-      const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.01;
-      if(d<36){const nx=dx/d,ny=dy/d,overlap=(36-d)/2;p.x-=nx*overlap;p.y-=ny*overlap;q.x+=nx*overlap;q.y+=ny*overlap;
-        const rv=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(rv<0){const j=1.2*rv;p.vx+=j*nx;p.vy+=j*ny;q.vx-=j*nx;q.vy-=j*ny}}
-    }
-    const radius=arenaRadius();
-    for(const id of ids){const p=sim[id];if(!p.alive)continue;p.x+=p.vx;p.y+=p.vy;if(Math.hypot(p.x,p.y)>radius)p.alive=0}
-    const alive=ids.filter(id=>sim[id].alive);pushSumoState();
-    if(alive.length<2){
-      stopSim();const scores={...room.scores};if(alive[0])scores[alive[0]]=(scores[alive[0]]||0)+1;
-      updateRoom({phase:"reveal",scores,win:alive[0]||null});
-    }
-  },33);
-}
-function ensureArena(){
-  if(document.getElementById("arena"))return;
-  const size=Math.max(240,Math.min(innerWidth-32,440));displayPositions={};myIn={dx:0,dy:0,ds:dashN};
-  const cv=h("canvas",{id:"arena",width:size,height:size,class:"arena"});
-  const pad=h("div",{style:"width:140px;height:140px;border-radius:50%;background:var(--card);border:2px solid var(--line);position:relative;touch-action:none;flex:none"});
-  const knob=h("div",{style:"width:56px;height:56px;border-radius:50%;background:var(--acc);position:absolute;left:40px;top:40px;pointer-events:none"});
-  pad.append(knob);let pressed=false;
-  const move=e=>{const r=pad.getBoundingClientRect();let dx=(e.clientX-r.left-70)/60,dy=(e.clientY-r.top-70)/60,m=Math.hypot(dx,dy);
-    if(m>1){dx/=m;dy/=m}myIn.dx=dx;myIn.dy=dy;knob.style.transform="translate("+dx*42+"px,"+dy*42+"px)";sendInput()};
-  pad.addEventListener("pointerdown",e=>{pressed=true;pad.setPointerCapture(e.pointerId);move(e)});
-  pad.addEventListener("pointermove",e=>{if(pressed)move(e)});
-  const release=()=>{pressed=false;myIn.dx=0;myIn.dy=0;knob.style.transform="";sendInput(true)};
-  pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);
-  const dash=h("button",{style:"flex:1;height:140px;font-size:21px;margin:0;touch-action:manipulation"},"⚡ Atılış");
-  dash.addEventListener("pointerdown",e=>{e.preventDefault();const now=Date.now();if(now-lastDash<1300)return;lastDash=now;dashN++;myIn.ds=dashN;sendInput(true);dash.style.opacity=".45";setTimeout(()=>dash.style.opacity="1",1300)});
-  const leaveButton=h("button",{class:"sec",style:"width:100%",on:{click:leave}},"Odadan çık");
-  $.replaceChildren(roomHeader(),h("h1",{style:"text-align:center"},"🥋 Sumo"),h("div",{class:"mut",style:"text-align:center"},"Tur "+room.r+" · Alan daralıyor"),cv,
-    h("div",{style:"display:flex;gap:12px;align-items:center;margin-top:12px"},pad,dash),leaveButton);
-  if(!raf)raf=requestAnimationFrame(drawArena);
-}
-function drawArena(){
-  const cv=document.getElementById("arena");if(!cv||!room){raf=null;return}
-  const g=cv.getContext("2d"),k=cv.width/440,c=cv.width/2;g.clearRect(0,0,cv.width,cv.height);
-  const radius=arenaRadius()*k;g.beginPath();g.arc(c,c,radius,0,Math.PI*2);g.fillStyle="#e9d8b0";g.fill();g.lineWidth=5;g.strokeStyle="#a1824a";g.stroke();
-  let source=null;if(simLoop&&sim){source={};for(const i in sim)source[i]=[sim[i].x,sim[i].y,sim[i].alive]}
-  else if(sumoState&&sumoState.r===room.r)source=sumoState.s;
-  if(source)allIds().forEach((id,n)=>{
-    const item=source[id];if(!item)return;const pos=displayPositions[id]||(displayPositions[id]=[item[0],item[1]]);
-    pos[0]+=(item[0]-pos[0])*.82;pos[1]+=(item[1]-pos[1])*.82;
-    if(!item[2]){if(id===uid){g.fillStyle="#d3274a";g.font="bold 20px system-ui";g.textAlign="center";g.fillText("Elendin 💀",c,cv.height-14)}return}
-    const x=c+pos[0]*k,y=c+pos[1]*k;g.beginPath();g.arc(x,y,18*k,0,Math.PI*2);g.fillStyle=["#6c47ff","#ff5c8a","#1f9d6b","#f5a623","#18a0fb","#c04cfd","#e8483a","#2cc4b8"][n%8];g.fill();
-    g.lineWidth=id===uid?4:1.5;g.strokeStyle=id===uid?"#fff":"#0003";g.stroke();g.fillStyle="#222";g.font="bold 12px system-ui";g.textAlign="center";g.fillText(nameOf(id),x,y-22*k);
-  });
-  raf=requestAnimationFrame(drawArena);
-}
 function submitDraw(){
   const text=document.getElementById("guess")?.value.trim();if(!text)return;
   db.doc(pathDoc("subs/"+uid)).set({game:"draw",r:room.r,text});document.getElementById("guess").value="";
@@ -272,6 +278,12 @@ function chooseDrawWord(word){
   if(room.phase==="choose"&&room.drawer===uid&&(room.wordChoices||[]).includes(word)){
     updateRoom({phase:"play",word,wordChoices:[]});
   }
+}
+function toggleDrawWord(){
+  drawWordHidden=!drawWordHidden;
+  const label=document.getElementById("draw-word-text"),button=document.getElementById("draw-word-toggle");
+  if(label)label.textContent=drawWordHidden?"Kelime gizlendi":"Çiz: "+room.word.toLocaleUpperCase("tr");
+  if(button)button.textContent=drawWordHidden?"Kelimeyi göster":"Kelimeyi gizle";
 }
 function ensureDrawChoice(){
   const drawer=room.drawer===uid;
@@ -293,20 +305,31 @@ function updateDraw(){
     const scores={...room.scores};scores[i]=(scores[i]||0)+1;scores[uid]=(scores[uid]||0)+1;updateRoom({phase:"reveal",win:i,scores});break;
   }
 }
-const normalize=text=>(text||"").trim().toLocaleLowerCase("tr");
+const normalize=normalizeWord;
 function ensureDraw(){
   if(document.getElementById("paint")){updateDraw();return}
-  strokes=[];drawColor=COLORS[0];
+  strokes=[];drawColor=COLORS[0];drawWordHidden=false;drawTool="pencil";
   const drawer=room.drawer===uid,cv=h("canvas",{id:"paint",width:440,height:440,class:"paint"});
   const content=[roomHeader(),h("h1",{style:"text-align:center"},"🎨 Resim Oyunu"),
     h("div",{class:"mut",style:"text-align:center"},"Tur "+room.r+" · Çizen: "+nameOf(room.drawer)),cv];
   if(drawer){
-    content.splice(1,0,h("div",{class:"prompt",style:"text-align:center"},"Çiz: "+room.word.toLocaleUpperCase("tr")));
+    content.splice(1,0,h("div",{class:"card",style:"text-align:center"},
+      h("div",{class:"prompt",id:"draw-word-text"},"Çiz: "+room.word.toLocaleUpperCase("tr")),
+      h("button",{id:"draw-word-toggle",class:"sec",on:{click:toggleDrawWord}},"Kelimeyi gizle")));
     let activeStroke=null;
-    cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);activeStroke=[drawColor,canvasPoint(cv,e)];strokes.push(activeStroke);paint(strokes,cv)});
+    cv.addEventListener("pointerdown",e=>{
+      cv.setPointerCapture(e.pointerId);
+      if(drawTool==="bucket"){strokes.push([drawColor,["fill",...canvasPoint(cv,e)]]);paint(strokes,cv);saveDraw(true);return}
+      activeStroke=[drawColor,canvasPoint(cv,e)];strokes.push(activeStroke);paint(strokes,cv);
+    });
     cv.addEventListener("pointermove",e=>{if(activeStroke){activeStroke[1].push(...canvasPoint(cv,e));paint(strokes,cv)}});
     const end=()=>{activeStroke=null;saveDraw(true)};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
-    content.push(makeToolbar(()=>drawColor,c=>drawColor=c,()=>{strokes.pop();paint(strokes,cv);saveDraw(true)},()=>{strokes=[];paint(strokes,cv);saveDraw(true)}));
+    const toolbar=makeToolbar(()=>drawColor,c=>drawColor=c,()=>{strokes.pop();paint(strokes,cv);saveDraw(true)},()=>{strokes=[];paint(strokes,cv);saveDraw(true)});
+    const bucket=h("button",{class:"sec",style:"width:auto;padding:0 12px",on:{click:()=>{
+      drawTool=drawTool==="bucket"?"pencil":"bucket";
+      bucket.classList.toggle("selected",drawTool==="bucket");
+    }}},"🪣 Kova");
+    toolbar.append(bucket);content.push(toolbar);
     content.push(h("button",{class:"sec",style:"width:100%",on:{click:()=>updateRoom({phase:"reveal",win:null})}},"Turu bitir"));
   }else{
     const input=h("input",{id:"guess",placeholder:"Tahmin et…",maxLength:40});
@@ -324,27 +347,42 @@ function updateTopicStatus(){
   const status=document.getElementById("topic-status");if(!status)return;
   const all=allIds(),done=all.filter(i=>current(i)?.topic).length;
   status.textContent="Konusunu seçenler: "+done+"/"+all.length+" · "+all.filter(i=>current(i)?.topic).map(nameOf).join(", ");
-  const existing=current(uid);const button=document.getElementById("topic-submit");
-  if(button)button.textContent=existing?.topic?"Konuyu güncelle":"Konuyu gönder";
+  const existing=current(uid),input=document.getElementById("topic-entry"),button=document.getElementById("topic-submit");
+  if(existing?.topic)topicSubmitted=true;
+  if(input)input.disabled=topicSubmitted;
+  if(button){button.disabled=topicSubmitted;button.textContent=topicSubmitted?"Konu gönderildi":"Konuyu gönder"}
 }
 function topicTasks(){return allIds().filter(i=>i!==uid)}
-function saveTopicDrawing(){
-  if(!activeTopic)return;
-  const own=current(uid)||{},drawings={...(own.drawings||{}),[activeTopic]:topicStrokes};
-  db.doc(pathDoc("subs/"+uid)).set({game:"topic",r:room.r,topic:own.topic,drawings});
-  activeTopic=null;topicStrokes=[];
+async function saveTopicDrawing(){
+  if(!activeTopic||topicSaved.has(activeTopic))return;
+  const target=activeTopic,own=current(uid)||{},drawings={...(own.drawings||{}),[target]:topicStrokes};
+  topicSaved.add(target);activeTopic=null;
+  const cv=document.getElementById("topic-canvas"),controls=document.getElementById("topic-controls");
+  if(cv)cv.style.pointerEvents="none";
+  if(controls)controls.hidden=true;
+  try{
+    await db.doc(pathDoc("subs/"+uid)).set({game:"topic",r:room.r,topic:own.topic,drawings});
+    topicStrokes=[];updateTopicProgress();
+  }catch(error){
+    topicSaved.delete(target);activeTopic=target;
+    if(cv)cv.style.pointerEvents="";
+    if(controls)controls.hidden=false;
+    const status=document.getElementById("topic-progress");
+    if(status)status.textContent="Çizim kaydedilemedi. Bağlantını kontrol edip tekrar dene.";
+    console.error("Konu çizimi kaydedilemedi:",error);
+  }
 }
 function updateTopicProgress(){
   const status=document.getElementById("topic-progress");if(!status)return;
-  const tasks=topicTasks(),own=current(uid),done=tasks.filter(i=>own?.drawings?.[i]).length;
+  const tasks=topicTasks(),own=current(uid),done=tasks.filter(i=>own?.drawings?.[i]||topicSaved.has(i)).length;
   status.textContent="Çizimler tamamlandı: "+done+"/"+tasks.length+" · Her konu için diğer oyuncuların çizimleri bekleniyor.";
-  if(activeTopic&&(!tasks.includes(activeTopic)||own?.drawings?.[activeTopic]))activeTopic=null;
-  if(!activeTopic)activeTopic=tasks.find(i=>!own?.drawings?.[i])||null;
+  if(activeTopic&&(!tasks.includes(activeTopic)||own?.drawings?.[activeTopic]||topicSaved.has(activeTopic)))activeTopic=null;
+  if(!activeTopic)activeTopic=tasks.find(i=>!own?.drawings?.[i]&&!topicSaved.has(i))||null;
   const cv=document.getElementById("topic-canvas"),title=document.getElementById("topic-target");
   const controls=document.getElementById("topic-controls"),next=document.getElementById("topic-save");
   if(!cv||!title||!controls||!next)return;
-  if(!activeTopic){title.textContent="Çizimlerin tamamlandı!";controls.hidden=true;next.disabled=true;return}
-  controls.hidden=false;next.disabled=false;title.textContent="Çiz: "+(current(activeTopic)?.topic||"Konu");
+  if(!activeTopic){title.textContent="Çizimlerin tamamlandı!";controls.hidden=true;next.disabled=true;cv.style.pointerEvents="none";return}
+  controls.hidden=false;next.disabled=false;cv.style.pointerEvents="";title.textContent="Çiz: "+(current(activeTopic)?.topic||"Konu");
   if(cv.dataset.target!==activeTopic){cv.dataset.target=activeTopic;topicStrokes=current(uid)?.drawings?.[activeTopic]||[];paint(topicStrokes,cv)}
   next.textContent=tasks.indexOf(activeTopic)===tasks.length-1?"Çizimi kaydet":"Kaydet ve sonraki konu";
 }
@@ -352,9 +390,16 @@ function ensureTopicGame(){
   if(room.phase==="topics"){
     if(!document.getElementById("topic-entry")){
       topicDraft=current(uid)?.topic||"";
+      topicSubmitted=!!current(uid)?.topic;
       const input=h("input",{id:"topic-entry",placeholder:"Çizilmesini istediğin bir konu yaz…",maxLength:60,value:topicDraft});
       input.addEventListener("input",()=>topicDraft=input.value);
-      const send=()=>{const value=input.value.trim();if(value.length<2)return;db.doc(pathDoc("subs/"+uid)).set({game:"topic",r:room.r,topic:value});topicDraft=value};
+      const send=()=>{
+        const value=input.value.trim();if(value.length<2||topicSubmitted)return;
+        topicSubmitted=true;topicDraft=value;updateTopicStatus();
+        db.doc(pathDoc("subs/"+uid)).set({game:"topic",r:room.r,topic:value}).catch(error=>{
+          topicSubmitted=false;updateTopicStatus();console.error("Konu gönderilemedi:",error);
+        });
+      };
       input.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
       $.replaceChildren(roomHeader(),h("h1",{},"🖍️ Herkes çiziyor"),h("p",{class:"mut",style:"text-align:center"},"Tur "+room.r),
         h("div",{class:"card"},h("h2",{},"Kendi konunu seç"),input,h("button",{id:"topic-submit",style:"width:100%",on:{click:send}},"Konuyu gönder"),
@@ -365,15 +410,16 @@ function ensureTopicGame(){
   }
   if(room.phase==="draw"){
     if(!document.getElementById("topic-canvas")){
+      if(topicViewRound!==room.r){topicViewRound=room.r;topicSaved=new Set();activeTopic=null;topicStrokes=[]}
       const cv=h("canvas",{id:"topic-canvas",width:440,height:440,class:"paint"});
       let activeStroke=null;
-      cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);activeStroke=[topicColor,canvasPoint(cv,e)];topicStrokes.push(activeStroke);paint(topicStrokes,cv)});
-      cv.addEventListener("pointermove",e=>{if(activeStroke){activeStroke[1].push(...canvasPoint(cv,e));paint(topicStrokes,cv)}});
+      cv.addEventListener("pointerdown",e=>{if(!activeTopic||topicSaved.has(activeTopic))return;cv.setPointerCapture(e.pointerId);activeStroke=[topicColor,canvasPoint(cv,e)];topicStrokes.push(activeStroke);paint(topicStrokes,cv)});
+      cv.addEventListener("pointermove",e=>{if(activeStroke&&activeTopic&&!topicSaved.has(activeTopic)){activeStroke[1].push(...canvasPoint(cv,e));paint(topicStrokes,cv)}});
       const end=()=>activeStroke=null;cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
       const save=h("button",{id:"topic-save",style:"width:100%",on:{click:saveTopicDrawing}},"Çizimi kaydet");
       $.replaceChildren(roomHeader(),h("h1",{},"🖍️ Herkes çiziyor"),h("p",{class:"mut",style:"text-align:center"},"Tur "+room.r),
         h("div",{class:"card"},h("h2",{id:"topic-target"},""),cv),
-        h("div",{id:"topic-controls"},makeToolbar(()=>topicColor,c=>topicColor=c,()=>{topicStrokes.pop();paint(topicStrokes,cv)},()=>{topicStrokes=[];paint(topicStrokes,cv)}),save),
+        h("div",{id:"topic-controls"},makeToolbar(()=>topicColor,c=>topicColor=c,()=>{if(!activeTopic||topicSaved.has(activeTopic))return;topicStrokes.pop();paint(topicStrokes,cv)},()=>{if(!activeTopic||topicSaved.has(activeTopic))return;topicStrokes=[];paint(topicStrokes,cv)}),save),
         h("p",{id:"topic-progress",class:"status"}),h("button",{class:"sec",style:"width:100%",on:{click:leave}},"Odadan çık"));
       topicViewRound=room.r;
     }
@@ -482,7 +528,6 @@ function startGame(game){
   const all=allIds();if(all.length<2||!all.every(id=>players[id].ready))return;
   const r=(room.r||0)+1;
   if(game==="draw")updateRoom({game,phase:"choose",r,scores:{},drawer:all[(r-1)%all.length],word:null,wordChoices:chooseTwoWords(),win:null});
-  else if(game==="sumo")updateRoom({game,phase:"play",r,scores:{},win:null,startedAt:Date.now()});
   else if(game==="bomb")updateRoom({game,phase:"play",r,scores:{},win:null,bombPlayers:all,bombTurn:0,
     bombSyllable:randomSyllable(),bombDeadline:Date.now()+bombFuseMs(),bombStrikes:{},bombOut:[],bombUsed:[],bombPending:null,bombProcessed:null});
   else updateRoom({game:"topic",phase:"topics",r,scores:{},win:null});
@@ -490,10 +535,9 @@ function startGame(game){
 function nextRound(){
   const all=allIds(),r=room.r+1;
   if(room.game==="draw")updateRoom({phase:"choose",r,drawer:all[(r-1)%all.length],word:null,wordChoices:chooseTwoWords(),win:null});
-  else if(room.game==="sumo")updateRoom({phase:"play",r,win:null,startedAt:Date.now()});
   else updateRoom({phase:"topics",r,win:null});
 }
-function randomWord(){return WORDS[Math.floor(Math.random()*WORDS.length)]}
+function randomWord(){return DRAW_WORDS[Math.floor(Math.random()*DRAW_WORDS.length)]}
 function recordRoomStats(){
   const eventKey=code+":"+room.game+":"+room.r;
   if(room.statsRecorded===eventKey||statsEvents.has(eventKey))return;
@@ -501,10 +545,10 @@ function recordRoomStats(){
   const ids=room.game==="bomb"?(room.bombPlayers||[]):allIds(),winner=room.win,game=room.game;
   for(const id of ids){
     const stats={...emptyStats(),...(DOCS["stats/"+id]||{})};
-    stats.games++;stats[game==="bomb"?"bombPlayed":game==="sumo"?"sumoPlayed":game==="draw"?"drawPlayed":"topicPlayed"]++;
+    stats[game==="bomb"?"bombPlayed":game==="draw"?"drawPlayed":"topicPlayed"]++;
     if(game==="topic")stats.topicDrawings+=Math.max(0,allIds().length-1);
     if(game==="bomb")stats.bombExplosions+=(room.bombStrikes||{})[id]||0;
-    if(id===winner){stats.wins++;stats[game==="bomb"?"bombWins":game==="sumo"?"sumoWins":game==="draw"?"drawWins":"topicWins"]++;
+    if(id===winner){stats[game==="bomb"?"bombWins":"drawWins"]++;
       if(game==="draw")stats.correctGuesses++}
     db.doc("stats/"+id).set(stats);
   }
@@ -520,12 +564,9 @@ function acceptBombWord(pending){
   return true;
 }
 function hostLogic(){
-  if(room&&!isHost()&&simLoop)stopSim();
   if(!room||!isHost())return;
   const all=allIds();
   if(room.host!==uid&&all[0]===uid)updateRoom({host:uid});
-  if(room.game==="sumo"&&room.phase==="play"&&!simLoop&&all.length>1&&simRound!==room.r)startSim();
-  if(room.phase!=="play"&&simLoop)stopSim();
   if(room.game==="draw"&&room.phase==="choose"&&!all.includes(room.drawer)&&all.length){
     updateRoom({drawer:all[0],wordChoices:chooseTwoWords()});
   }
@@ -571,7 +612,6 @@ function listen(){
     players={};s.docs.forEach(d=>{const value=d.data();players[d.id]=value;if(!seen[d.id]||seen[d.id].hb!==value.hb)seen[d.id]={hb:value.hb,t:Date.now()}});refresh();
   }));
   unsubs.push(db.doc(prefix+"/draw").onSnapshot(s=>{drawState=s.exists?s.data():null;if(room?.game==="draw"&&room.phase==="play")updateDraw()}));
-  unsubs.push(db.doc(prefix+"/sumo").onSnapshot(s=>{sumoState=s.exists?s.data():null}));
   unsubs.push(db.collection(prefix+"/subs").onSnapshot(s=>{subs={};s.docs.forEach(d=>subs[d.id]=d.data());refresh()}));
 }
 let beatTimer,pruneTimer,lastPlayers="",pagehideHandler=null;
@@ -589,7 +629,7 @@ function startBeat(){
   window.addEventListener("pagehide",pagehideHandler);
 }
 function leave(){
-  clearInterval(beatTimer);clearInterval(pruneTimer);stopSim();
+  clearInterval(beatTimer);clearInterval(pruneTimer);
   if(bombClock){clearInterval(bombClock);bombClock=null}lastBombRenderKey="";
   if(code)db.doc(pathDoc("players/"+uid)).set({name:myName,hb:Date.now(),ready:false,left:true});
   if(pagehideHandler)window.removeEventListener("pagehide",pagehideHandler);
@@ -604,7 +644,7 @@ function lobby(pre){
     code=create?Array.from({length:4},()=>"ABCDEFGHJKLMNPRSTUVYZ"[Math.floor(Math.random()*21)]).join(""):c.value.trim().toUpperCase();
     if(!/^[A-Z0-9]{4}$/.test(code)){error.textContent="Kod 4 karakterli olmalı.";return}
     try{
-      if(create)await db.doc(pathDoc("")).set({host:uid,game:null,phase:"lobby",r:0,scores:{},settings:{sumoShrinkSeconds:75,bombFuseSeconds:9},t:Date.now()});
+      if(create)await db.doc(pathDoc("")).set({host:uid,game:null,phase:"lobby",r:0,scores:{},settings:{bombFuseSeconds:9},t:Date.now()});
       else{
         const existing=await db.doc(pathDoc("")).get();
         if(!existing.exists){error.textContent="Böyle bir oda yok.";return}
@@ -621,7 +661,11 @@ function lobby(pre){
 }
 function render(){
   if(!room||!code)return;
-  if(room.game==="sumo"&&room.phase==="play"){ensureArena();return}
+  if(room.game==="sumo"){
+    if(isHost()){backToMenu();return}
+    $.replaceChildren(roomHeader(),h("div",{class:"card"},"Sumo oyunu kaldırıldı. Ev sahibi herkesi oyun menüsüne gönderebilir."),
+      h("button",{class:"sec",style:"width:100%",on:{click:leave}},"Odadan çık"));return;
+  }
   if(room.game==="draw"&&room.phase==="choose"){ensureDrawChoice();return}
   if(room.game==="draw"&&room.phase==="play"){ensureDraw();return}
   if(room.game==="topic"&&(room.phase==="topics"||room.phase==="draw")){ensureTopicGame();return}
@@ -634,7 +678,6 @@ function render(){
     children.push(h("button",{class:ownReady?"sec":"",style:"width:100%",on:{click:()=>db.doc(pathDoc("players/"+uid)).set({...players[uid],ready:!ownReady,hb:Date.now(),left:false})}},
       ownReady?"✓ Hazırsın · Hazır değilim":"Hazırım"));
     const gameButtons=host?[
-      h("button",{disabled:!ready,on:{click:()=>startGame("sumo")}},"🥋 Sumo"),
       h("button",{disabled:!ready,on:{click:()=>startGame("draw")}},"🎨 Resim ve tahmin"),
       h("button",{disabled:!ready,on:{click:()=>startGame("topic")}},"🖍️ Herkes çiziyor"),
       h("button",{disabled:!ready,on:{click:()=>startGame("bomb")}},"💣 Word Bomb")
@@ -642,15 +685,11 @@ function render(){
     children.push(h("div",{class:"card"},h("h2",{},host?"Oyun seç":"Bekleniyor…"),gameButtons,
       host?h("p",{class:"mut"},ready?"Herkes hazır. Oyun seçebilirsin.":"En az iki oyuncu katılsın ve herkes hazır olsun."):null));
     if(host){
-      const shrink=h("select",{style:"width:100%;padding:10px;border-radius:10px;margin-top:8px",
-        on:{change:e=>updateRoom({settings:{...(room.settings||{}),sumoShrinkSeconds:+e.target.value}})}},
-        h("option",{value:"75"},"Sumo alanı: Normal"),h("option",{value:"50"},"Sumo alanı: Hızlı"),h("option",{value:"110"},"Sumo alanı: Yavaş"));
-      shrink.value=String(room.settings?.sumoShrinkSeconds||75);
       const fuse=h("select",{style:"width:100%;padding:10px;border-radius:10px;margin-top:8px",
         on:{change:e=>updateRoom({settings:{...(room.settings||{}),bombFuseSeconds:+e.target.value}})}},
         h("option",{value:"7"},"Word Bomb: Hızlı"),h("option",{value:"9"},"Word Bomb: Normal"),h("option",{value:"12"},"Word Bomb: Rahat"));
       fuse.value=String(room.settings?.bombFuseSeconds||9);
-      children.push(h("div",{class:"card"},h("h2",{},"Host ayarları"),shrink,fuse));
+      children.push(h("div",{class:"card"},h("h2",{},"Host ayarları"),fuse));
     }
     children.push(renderStats());
   }else if(room.game==="draw"){
@@ -659,10 +698,6 @@ function render(){
       h("p",{},room.win?"🏆 "+nameOf(room.win)+" bildi!":"Kimse bilemedi."));
     if(host)reveal.append(h("button",{style:"width:100%",on:{click:nextRound}},"Sonraki tur"));children.push(reveal,board());
     children.push(renderStats());
-  }else if(room.game==="sumo"){
-    const result=h("div",{class:"card"},h("h2",{},"🥋 Sumo – Tur "+room.r),
-      h("p",{class:"prompt"},room.win?"🏆 Kazanan: "+nameOf(room.win):"Berabere!"));
-    if(host)result.append(h("button",{style:"width:100%",on:{click:nextRound}},"Sonraki tur"));children.push(result,board(),renderStats());
   }else if(room.game==="topic"&&room.phase==="reveal"){
     const gallery=h("div",{class:"card"},h("h2",{},"🖍️ Çizim galerisi · Tur "+room.r));
     const grid=h("div",{class:"topic-grid"});
