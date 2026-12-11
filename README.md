@@ -21,13 +21,15 @@ Sunucunun yazdırdığı `192.168...:3000` adresini kullan. Telefon ve oyuncular
 ## Oyunlar
 
 - **Sumo:** Odadaki oyuncular birlikte tura katılır.
-- **Resim ve tahmin:** Sırayla çizip kelimeyi tahmin edin.
+- **Resim ve tahmin:** Ebe iki kelimeden birini seçer; diğerleri tahmin eder.
 - **Herkes çiziyor:** Her oyuncu bir konu yazar, sonra diğer oyuncuların konularını çizer; çizimler galeride görünür.
+- **Word Bomb:** Sırayla yalnızca ekrandaki QWERTY klavyeyle heceyi içeren kelimeler yazın. Geniş kelime havuzunda olmayan veya tekrarlanan kelime kabul edilmez; üç patlamada oyuncu elenir.
 
-Yeni bir oyun başlatılmadan önce oyuncular odaya katılmış olmalı. Oyun başladıktan sonra odaya yeni oyuncu alınmaz.
+Lobide oyuncular hazır durumunu işaretler; host herkes hazır olduğunda oyunu başlatır. Oyun sırasında oda kodu ve oyuncu listesi görünür. Host, oyun ekranındaki menü düğmesiyle herkesi lobideki oyun seçimine döndürebilir; odadan çıkıp yeniden katılmak gerekmez. Host bağlantısı kesilirse aktif oyuncular arasından yenisi seçilir.
 
 ## Önemli notlar
 
 - Dosyaları güncelledikten sonra çalışan sunucuyu `Ctrl+C` ile durdurup yeniden başlat. `server.js`, `index.html` dosyasını kendi klasöründen sunar.
-- Oda ve oyun verileri yalnızca sunucunun belleğinde tutulur; Termux/Node sunucusu kapanırsa veriler silinir.
+- Oda ve oyun verileri bellekte tutulur; Termux/Node sunucusu kapanırsa aktif oyunlar silinir. Oyuncu istatistikleri `party-stats.json` dosyasına kaydedilir ve sunucu yeniden başlayınca korunur. Bu dosyayı silersen istatistikler sıfırlanır.
+- Sumo alanı ve Word Bomb fitil süresi host tarafından lobide ayarlanabilir. Sumo alanı oyun ilerledikçe daralır.
 - Bu sunucu yerel ağ kullanımı içindir; internete veya güvenilmeyen ağlara açmayın. Aynı Wi-Fi'deki kişiler oda kodlarını deneyebilir.

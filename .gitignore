@@ -1,3 +1,5 @@
 build/
 .gradle/
 local.properties
+party-stats.json
+party-stats.json.tmp

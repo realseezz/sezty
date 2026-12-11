@@ -4,8 +4,32 @@ const os = require("os");
 const path = require("path");
 
 const PORT = Number(process.env.PORT) || 3000;
+const STATS_FILE = path.join(__dirname, "party-stats.json");
 const docs = Object.create(null);
 const clients = new Set();
+
+try {
+  const saved = JSON.parse(fs.readFileSync(STATS_FILE, "utf8"));
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    for (const [id, stats] of Object.entries(saved)) {
+      if (/^[a-zA-Z0-9_-]+$/.test(id) && stats && typeof stats === "object" && !Array.isArray(stats)) {
+        docs[`stats/${id}`] = stats;
+      }
+    }
+  }
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+
+function saveStats() {
+  const stats = {};
+  for (const [key, value] of Object.entries(docs)) {
+    if (key.startsWith("stats/")) stats[key.slice(6)] = value;
+  }
+  const temporary = `${STATS_FILE}.tmp`;
+  fs.writeFileSync(temporary, JSON.stringify(stats));
+  fs.renameSync(temporary, STATS_FILE);
+}
 
 function broadcast() {
   const message = `data: ${JSON.stringify(docs)}\n\n`;
@@ -32,18 +56,28 @@ http.createServer((req, res) => {
       if (body.length > 1e6) req.destroy();
     });
     req.on("end", () => {
+      let payload;
       try {
-        const { p, d, merge } = JSON.parse(body);
-        if (typeof p !== "string" || !/^rooms\/[A-Z0-9]{4}(\/[a-zA-Z0-9_-]+)*$/.test(p)
+        payload = JSON.parse(body);
+      } catch {
+        res.writeHead(400).end();
+        return;
+      }
+      try {
+        const { p, d, merge } = payload;
+        if (typeof p !== "string"
+            || (!/^rooms\/[A-Z0-9]{4}(\/[a-zA-Z0-9_-]+)*$/.test(p) && !/^stats\/[a-zA-Z0-9_-]+$/.test(p))
             || !d || typeof d !== "object" || Array.isArray(d)) {
           res.writeHead(400).end();
           return;
         }
         docs[p] = merge ? { ...(docs[p] || {}), ...d } : d;
+        if (p.startsWith("stats/")) saveStats();
         broadcast();
         res.writeHead(204).end();
-      } catch {
-        res.writeHead(400).end();
+      } catch (error) {
+        console.error("Could not save game data:", error);
+        res.writeHead(500).end();
       }
     });
     return;
